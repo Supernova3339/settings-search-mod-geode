@@ -1,0 +1,38 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "superdev.settings-ultra-pro-advanced-ultimate-edition",
+	"name": "Settings Search",
+	"version": "v1.0.0",
+	"developers": [
+		"Supernova3339"
+	],
+	"description": "Search the game settings instead of paging through them",
+	"tags": [
+		"interface",
+		"utility",
+		"offline"
+	],
+	"dependencies": {
+		"geode.node-ids": {"version": ">=1.25.1", "required": true}
+	},
+	"settings": {
+		"title-only": {
+			"type": "bool",
+			"name": "Only Search Titles",
+			"description": "Only look at the name of an option, not the description under its info button.",
+			"default": false
+		},
+		"debug-logs": {
+			"type": "bool",
+			"name": "Explain Searches in the Log",
+			"description": "Hi owo this uhmmmmmm explains why my mod got its results and how butttt you need to be a geode developer to see them :3",
+			"default": false
+		}
+	}
+}
