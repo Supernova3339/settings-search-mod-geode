@@ -91,22 +91,21 @@ class $modify(SearchSettingsLayer, GameSettingsLayer) {
         return -1;
     }
 
-    // node ids names the button menu's children by where they are in it, so our extra tab can't sit in the middle of them
+    // node ids names the button menu's children by where they are in it, so our extra tab can't be in there when it does that
     void moveSearchTab() {
         auto tab = getSearchTab();
         if (tab == -1 || !m_tabs[tab].m_button) { return; }
 
         Ref<CCNode> button = m_tabs[tab].m_button;
         button->removeFromParentAndCleanup(false);
-        m_buttonMenu->addChild(button);
 
         // node ids makes its tab menu after all of this is done, so join it next frame
         // it's a row layout with keys as the last child, so we end up on the far right next to it
         queueInMainThread([self = Ref(this), button] {
             auto menu = self->m_mainLayer->getChildByID("tab-menu");
-            if (!menu) { return; }
+            if (!menu) { menu = self->m_buttonMenu; }
 
-            button->removeFromParentAndCleanup(false);
+            button->setID("search-tab"_spr);
             menu->addChild(button);
             menu->updateLayout();
         });
