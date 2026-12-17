@@ -19,3 +19,4 @@ There's a handy <cr>clear button</c> in the search bar, and a setting that write
 - <cg>Mod Feedback</c> [Arcticwoof](user:7689052)
 - <cg>Mod Feedback</c> [Dasshu](user:1975253)
 - <cg>Mod Inspiration (Tinker Search)</c> [Alphalaneous](user:1139015)
+- <cg>Mod Logo Feedback</c> [Arram](user:8526096)

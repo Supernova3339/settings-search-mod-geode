@@ -8,7 +8,7 @@
 	},
 	"id": "superdev.settings-ultra-pro-advanced-ultimate-edition",
 	"name": "Settings Search",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developers": [
 		"Supernova3339"
 	],
@@ -34,5 +34,8 @@
 			"description": "Hi owo this uhmmmmmm explains why my mod got its results and how butttt you need to be a geode developer to see them :3",
 			"default": false
 		}
+	},
+	"links":{
+		"source": "https://github.com/Supernova3339/settings-search-mod-geode"
 	}
 }

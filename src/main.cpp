@@ -1,7 +1,9 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/GameSettingsLayer.hpp>
 #include <Geode/modify/TabbedPopupLayer.hpp>
+#include <Geode/ui/Button.hpp>
 #include <Geode/ui/Label.hpp>
+#include <Geode/ui/NineSlice.hpp>
 #include <Geode/ui/TextInput.hpp>
 
 using namespace geode::prelude;
@@ -134,7 +136,9 @@ class $modify(SearchSettingsLayer, GameSettingsLayer) {
             m_fields->slots.erase(m_fields->slots.begin(), m_fields->slots.begin() + reservedSlots);
         }
 
-        log::info("found {} toggles to search through, {} spots for results", m_fields->toggles.size(), m_fields->slots.size());
+        if (Mod::get()->getSettingValue<bool>("debug-logs")) {
+            log::info("found {} toggles to search through, {} spots for results", m_fields->toggles.size(), m_fields->slots.size());
+        }
         addSearch();
         moveSearchTab();
     }
@@ -245,7 +249,7 @@ class $modify(SearchSettingsLayer, GameSettingsLayer) {
         bar->setVisible(false);
 
         // make the box so search isn't naked and matches KeybindLayer
-        auto background = CCScale9Sprite::create("square02_small.png", { 0.f, 0.f, 40.f, 40.f });
+        auto background = NineSlice::create("square02_small.png", { 0.f, 0.f, 40.f, 40.f });
         background->setContentSize({ searchWidth, searchHeight });
         background->setColor({ 0, 0, 0 });
         background->setOpacity(100);
@@ -264,18 +268,13 @@ class $modify(SearchSettingsLayer, GameSettingsLayer) {
         bar->addChild(input);
 
         // I love you gdimagebrowser ❤️
-        auto sprite = CCSprite::createWithSpriteFrameName("GJ_longBtn07_001.png");
-        sprite->setScale(0.6f);
-        auto clear = CCMenuItemExt::createSpriteExtra(sprite, [this, input](CCMenuItemSpriteExtra*) {
+        auto clear = Button::createWithSpriteFrameName("GJ_longBtn07_001.png", [this, input](Button*) {
             input->setString("", false);
             search("");
         });
+        clear->setScale(0.6f);
         clear->setPosition({ searchWidth / 2.f - 24.f, 0.f });
-
-        auto menu = CCMenu::create();
-        menu->setPosition(CCPointZero);
-        menu->addChild(clear);
-        bar->addChild(menu);
+        bar->addChild(clear);
 
         m_mainLayer->addChild(bar, 100);
         m_fields->bar = bar;
